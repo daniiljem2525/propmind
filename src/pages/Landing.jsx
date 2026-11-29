@@ -21,6 +21,7 @@ import {
   BookOpen,
   Sun,
   Timer,
+  TrendingUp,
   Users,
   Wrench,
   X,
@@ -39,7 +40,7 @@ const FEATURES = [
   { icon: Wrench, tile: "bg-indigo-500", key: "land.f3" },
   { icon: FileText, tile: "bg-rose-500", key: "land.f4" },
   { icon: BarChart3, tile: "bg-teal-500", key: "land.f5" },
-  { icon: Globe, tile: "bg-violet-500", key: "land.f6" },
+  { icon: TrendingUp, tile: "bg-violet-500", key: "land.f6" },
 ];
 
 const FAQ_KEYS = ["land.q1", "land.q2", "land.q3", "land.q4", "land.q5", "land.q6", "land.q7", "land.q8"];
