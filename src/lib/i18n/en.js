@@ -912,7 +912,7 @@ export const en = {
   "land.step2.title": "Add a tenant",
   "land.step2.text": "Enter the tenant and lease terms — Arendora builds the payment schedule and reminds you of every due date.",
   "land.step3.title": "Track the income",
-  "land.step3.text": "Payments, overdue ones and per-property income — all on one dashboard. Open it and see how things are going.",
+  "land.step3.text": "Payments, overdue ones and per-property income — all on one dashboard. Data updates automatically, no manual counting.",
   "land.navRoles": "Roles",
   "land.rolesTitle": "Roles and access rights",
   "land.rolesSub": "Clients with 10+ properties run a team — everyone sees only what they are assigned. Access rights are not a feature, they are how the workspace works.",
