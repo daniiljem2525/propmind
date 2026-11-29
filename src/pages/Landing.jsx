@@ -82,6 +82,7 @@ export default function Landing() {
   const anchorNav = [
     { href: "#features", key: "land.navFeatures" },
     { href: "#how", key: "land.navHow" },
+    { href: "/kalkulyator-dohodnosti-arendy", key: "nav.calc", plain: true }, // статический инструмент — не SPA-маршрут
     { href: "#pricing", key: "land.navPricing" },
     { href: "/blog", key: "nav.blog" },
   ];
@@ -100,7 +101,7 @@ export default function Landing() {
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
             {anchorNav.map((a) =>
-              a.href.startsWith("#") ? (
+              a.href.startsWith("#") || a.plain ? (
                 <a key={a.href} href={a.href} className="transition-colors hover:text-foreground">
                   {t(a.key)}
                 </a>
@@ -555,6 +556,7 @@ export default function Landing() {
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <a href="#features" className="hover:text-foreground">{t("land.navFeatures")}</a>
+              <a href="/kalkulyator-dohodnosti-arendy" className="hover:text-foreground">{t("nav.calc")}</a>
               <a href="#pricing" className="hover:text-foreground">{t("land.navPricing")}</a>
               <a href="#faq" className="hover:text-foreground">{t("land.navFaq")}</a>
               <Link to="/login" className="hover:text-foreground">{t("auth.signIn")}</Link>

@@ -24,6 +24,7 @@ export const en = {
   "nav.inspections": "Inspections",
   "nav.documents": "Documents",
   "nav.analytics": "Analytics",
+  "nav.calc": "Calculator",
   "nav.blog": "Blog",
   "nav.plan": "Plan",
   "nav.settings": "Settings",

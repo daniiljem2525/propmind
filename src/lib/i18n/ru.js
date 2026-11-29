@@ -22,6 +22,7 @@ export const ru = {
   "nav.inspections": "Инспекции",
   "nav.documents": "Документы",
   "nav.analytics": "Аналитика",
+  "nav.calc": "Калькулятор",
   "nav.blog": "Блог",
   "nav.plan": "Тариф",
   "nav.settings": "Настройки",
