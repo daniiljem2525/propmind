@@ -1,7 +1,7 @@
 // English localization — flat keys
 export const en = {
   "app.name": "Arendora",
-  "meta.homeTitle": "Arendora - your property brings income. Not a headache",
+  "meta.homeTitle": "Arendora - your property brings income, not a headache",
   "meta.homeDesc": "Manage properties, tenants and payments in one place. Free: 1 property and 1 tenant - no card. Data stored in Russia per 152-FZ",
   "app.tagline": "Property management",
   "auth.errors.consentRequired": "Please confirm consent to personal data processing",
@@ -862,7 +862,7 @@ export const en = {
   // UTP variants (test: 1 active) — marketing analysis 08.11
   // variant 3 (scaling): "More properties. Not more chaos."
   // emotional: "Your property. Your income. Not your headache."
-  "land.heroTitle": "Your property brings income. Not a headache.",
+  "land.heroTitle": "Your property brings income, not a headache.",
   "land.heroSub": "Manage properties, tenants, payments and tasks in one place. Keep your rental business in order — without dozens of spreadsheets and endless chats.",
   "land.openApp": "Open app",
   "land.cta": "Start free",
