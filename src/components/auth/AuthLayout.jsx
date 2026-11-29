@@ -52,7 +52,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
 
         <p className="relative flex items-center gap-2 text-xs text-white/70">
           <BarChart3 className="h-4 w-4" />
-          {lang === "ru" ? "От 100+ объектов · RU / EN · Облачная платформа" : "100+ properties · RU / EN · Cloud platform"}
+          {lang === "ru" ? "RU / EN · Облачная платформа" : "RU / EN · Cloud platform"}
         </p>
       </div>
 
