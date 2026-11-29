@@ -934,7 +934,7 @@ export const en = {
   "blog.updated": "Updated",
   "blog.minRead": "min read",
   "land.pricingTitle": "Transparent pricing",
-  "land.pricingSub": "A clear ladder from Free to Business: pay only for the features you use.",
+  "land.pricingSub": "Start free. Pay only for what you use.",
   "land.pricingNote": "Large portfolio or need integrations?",
   "land.faqTitle": "Frequently asked questions",
   "land.q1.q": "Is 15-minute setup real?",
