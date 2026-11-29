@@ -29,17 +29,23 @@
 </head>
 <body>
 <div id="root"><div class="min-h-screen bg-background">
-  <div class="mx-auto max-w-5xl px-4 py-12 lg:px-8">
 
-    <div class="flex items-center justify-between gap-2">
-      <a href="/" data-discover="true" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary">Arendora</a>
-      <a href="/tariffs" data-discover="true" class="text-sm text-muted-foreground hover:text-foreground">Тарифы</a>
+  <div class="border-b bg-card/80 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 lg:px-8">
+      <a href="/" data-discover="true" class="text-sm font-bold text-foreground">Arendora</a>
+      <div class="flex items-center gap-4">
+        <a href="/tariffs" data-discover="true" class="text-sm text-muted-foreground hover:text-foreground">Тарифы</a>
+        <a href="/register" data-discover="true" class="brand-gradient rounded-md px-4 py-2 text-sm font-semibold text-white shadow-sm">Начать бесплатно</a>
+      </div>
     </div>
+  </div>
 
-    <h1 class="mt-8 text-3xl font-extrabold tracking-tight sm:text-4xl">Калькулятор доходности сдачи квартиры в аренду</h1>
-    <p class="mt-4 leading-relaxed text-muted-foreground">Чистая доходность с учётом простоя, расходов, налога и ипотеки — в двух колонках: слева ваши вводные, справа живой расчёт. Бесплатно и без регистрации.</p>
+  <div class="mx-auto max-w-5xl px-4 py-10 lg:px-8">
 
-    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Калькулятор доходности сдачи квартиры в аренду</h1>
+    <p class="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Чистая доходность с учётом простоя, расходов, налога и ипотеки. Слева вводные, справа живой расчёт — цифры обновляются по мере ввода. Бесплатно и без регистрации.</p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
 
       <!-- ВВОДНЫЕ -->
       <div class="rounded-lg border bg-card p-6 shadow-card">
@@ -48,55 +54,58 @@
         <div class="mt-5 grid gap-4">
           <div>
             <label for="calc-price" class="block text-sm font-medium text-foreground/90">Стоимость квартиры, ₽</label>
-            <input id="calc-price" type="number" min="0" step="100000" value="8000000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <p class="mt-1 text-xs text-muted-foreground">Рыночная цена, как если бы продавали сегодня — она и есть ваши вложения.</p>
+            <input id="calc-price" type="number" min="0" step="100000" value="8000000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <p class="mt-1 text-xs text-muted-foreground">Рыночная цена, как если бы продавали сегодня, — она и есть ваши вложения.</p>
           </div>
 
           <div>
             <label for="calc-rent" class="block text-sm font-medium text-foreground/90">Аренда в месяц, ₽</label>
-            <input id="calc-rent" type="number" min="0" step="1000" value="40000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <input id="calc-rent" type="number" min="0" step="1000" value="40000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           </div>
 
           <div>
-            <label for="calc-months" class="block text-sm font-medium text-foreground/90">Месяцев занята за год</label>
-            <select id="calc-months" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <option value="12">12 — без простоя</option>
-              <option value="11" selected>11 — месяц простоя (типично)</option>
-              <option value="10">10</option>
-              <option value="9">9</option>
-              <option value="8">8 — частые переезды</option>
-            </select>
+            <span class="block text-sm font-medium text-foreground/90">Месяцев занята за год</span>
+            <div id="calc-months" class="mt-2 inline-flex rounded-md border bg-card p-1 shadow-sm">
+              <button type="button" data-month="12" class="rounded px-3 py-1.5 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">12</button>
+              <button type="button" data-month="11" class="rounded px-3 py-1.5 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">11</button>
+              <button type="button" data-month="10" class="rounded px-3 py-1.5 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">10</button>
+              <button type="button" data-month="9" class="rounded px-3 py-1.5 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">9</button>
+              <button type="button" data-month="8" class="rounded px-3 py-1.5 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground">8</button>
+            </div>
+            <p class="mt-1 text-xs text-muted-foreground">11 — типичный год с одним месяцем простоя.</p>
           </div>
 
           <div>
             <label for="calc-exp" class="block text-sm font-medium text-foreground/90">Расходы в месяц, ₽</label>
-            <input id="calc-exp" type="number" min="0" step="500" value="3000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <input id="calc-exp" type="number" min="0" step="500" value="3000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <p class="mt-1 text-xs text-muted-foreground">Интернет, мелкий ремонт, коммуналка сверх тарифа. Если всё платит жилец — ставьте 0.</p>
           </div>
 
-          <label class="flex items-start gap-2.5">
-            <input id="calc-reserve" type="checkbox" checked class="mt-1 h-4 w-4">
-            <span class="text-sm leading-snug text-foreground/90">Резерв на ремонт и замены — один месяц аренды в год</span>
+          <label class="flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2">
+            <input id="calc-reserve" type="checkbox" checked class="h-4 w-4">
+            <span class="text-sm leading-snug text-foreground/90">Резерв на ремонт и замены — месяц аренды в год</span>
           </label>
 
           <div>
             <label for="calc-upfront" class="block text-sm font-medium text-foreground/90">Вложения при запуске (ремонт, мебель), ₽</label>
-            <input id="calc-upfront" type="number" min="0" step="50000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <input id="calc-upfront" type="number" min="0" step="50000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           </div>
 
           <div class="rounded-md border p-4">
-            <label class="flex items-center gap-2.5">
+            <label class="flex cursor-pointer items-center gap-2.5">
               <input id="calc-mflag" type="checkbox" class="h-4 w-4">
               <span class="text-sm font-medium text-foreground/90">Квартира в ипотеке</span>
             </label>
             <div id="calc-mortgage" class="mt-4 hidden">
-              <div>
-                <label for="calc-mpay" class="block text-sm font-medium text-foreground/90">Платёж по ипотеке в месяц, ₽</label>
-                <input id="calc-mpay" type="number" min="0" step="1000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              </div>
-              <div>
-                <label for="calc-pv" class="block text-sm font-medium text-foreground/90">Первоначальный взнос, ₽</label>
-                <input id="calc-pv" type="number" min="0" step="100000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <div class="grid gap-4">
+                <div>
+                  <label for="calc-mpay" class="block text-sm font-medium text-foreground/90">Платёж по ипотеке в месяц, ₽</label>
+                  <input id="calc-mpay" type="number" min="0" step="1000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                </div>
+                <div>
+                  <label for="calc-pv" class="block text-sm font-medium text-foreground/90">Первоначальный взнос, ₽</label>
+                  <input id="calc-pv" type="number" min="0" step="100000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                </div>
               </div>
             </div>
           </div>
@@ -104,61 +113,60 @@
           <div>
             <span class="block text-sm font-medium text-foreground/90">Налоговый режим</span>
             <div class="mt-2 grid gap-2">
-              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="npd4" checked class="h-4 w-4"><span class="text-sm">НПД 4% — жилец-физлицо</span></label>
-              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="npd6" class="h-4 w-4"><span class="text-sm">НПД 6% — жилец-юрлицо</span></label>
-              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="usn6" class="h-4 w-4"><span class="text-sm">УСН «Доходы» 6%</span></label>
-              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="ndfl13" class="h-4 w-4"><span class="text-sm">НДФЛ 13%</span></label>
+              <label class="calc-tax-row flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="npd4" checked class="h-4 w-4"><span class="text-sm">НПД 4% — жилец-физлицо</span></label>
+              <label class="calc-tax-row flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="npd6" class="h-4 w-4"><span class="text-sm">НПД 6% — жилец-юрлицо</span></label>
+              <label class="calc-tax-row flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="usn6" class="h-4 w-4"><span class="text-sm">УСН «Доходы» 6%</span></label>
+              <label class="calc-tax-row flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="ndfl13" class="h-4 w-4"><span class="text-sm">НДФЛ 13%</span></label>
             </div>
           </div>
         </div>
       </div>
 
       <!-- РЕЗУЛЬТАТ -->
-      <div class="grid gap-6 content-start">
+      <div class="grid gap-6">
         <div class="rounded-lg border bg-card p-6 shadow-card">
-          <h2 class="text-lg font-bold">Результат</h2>
-          <div class="mt-5 grid grid-cols-2 gap-4">
+          <p class="text-sm text-muted-foreground">Чистый доход в месяц</p>
+          <p id="out-month" class="mt-1 text-3xl font-extrabold">—</p>
+
+          <div class="mt-5 grid grid-cols-3 gap-3">
             <div class="rounded-md border p-4">
-              <p class="text-xs text-muted-foreground">Чистый доход в месяц</p>
-              <p id="out-month" class="mt-1 text-xl font-extrabold">—</p>
+              <p class="text-xs text-muted-foreground">В год</p>
+              <p id="out-year" class="mt-1 text-lg font-bold">—</p>
             </div>
             <div class="rounded-md border p-4">
-              <p class="text-xs text-muted-foreground">Доходность годовых</p>
-              <p id="out-yield" class="mt-1 text-xl font-extrabold">—</p>
+              <p class="text-xs text-muted-foreground">Доходность</p>
+              <p id="out-yield" class="mt-1 text-lg font-bold">—</p>
             </div>
             <div class="rounded-md border p-4">
-              <p class="text-xs text-muted-foreground">Чистый доход в год</p>
-              <p id="out-year" class="mt-1 text-xl font-extrabold">—</p>
-            </div>
-            <div class="rounded-md border p-4">
-              <p class="text-xs text-muted-foreground">Окупаемость вложений</p>
-              <p id="out-payback" class="mt-1 text-xl font-extrabold">—</p>
+              <p class="text-xs text-muted-foreground">Окупаемость</p>
+              <p id="out-payback" class="mt-1 text-lg font-bold">—</p>
             </div>
           </div>
+
           <p id="out-verdict" class="mt-4 text-sm leading-snug text-muted-foreground"></p>
 
           <div id="out-mortgage-block" class="mt-4 hidden rounded-md border p-4">
             <p class="text-sm font-semibold">С учётом ипотеки</p>
             <p class="mt-2 text-sm text-muted-foreground">Денежный поток после платежа: <span id="out-cash" class="font-semibold text-foreground">—</span></p>
-            <p class="mt-1 text-sm text-muted-foreground">Доходность на собственный капитал (взнос + запуск): <span id="out-eqyield" class="font-semibold text-foreground">—</span></p>
+            <p class="mt-1 text-sm text-muted-foreground">Доходность на собственный капитал: <span id="out-eqyield" class="font-semibold text-foreground">—</span></p>
             <p class="mt-1 text-sm text-muted-foreground">Окупаемость собственных вложений: <span id="out-eqpayback" class="font-semibold text-foreground">—</span></p>
           </div>
         </div>
 
         <div class="rounded-lg border bg-card p-6 shadow-card">
-          <h2 class="text-sm font-bold text-muted-foreground">Как получилось</h2>
-          <ul id="out-breakdown" class="mt-3 grid gap-1.5 text-sm"></ul>
+          <p class="text-sm font-bold text-muted-foreground">Как получилось</p>
+          <ul id="out-breakdown" class="mt-3 grid gap-2 text-sm"></ul>
         </div>
 
-        <div class="rounded-lg border border-primary/40 bg-card p-6 shadow-card">
+        <div class="brand-gradient rounded-lg p-6 text-white shadow-sm">
           <p class="font-semibold">В Arendora эти цифры считаются по реальным платежам</p>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Калькулятор показывает план. Arendora ведёт факт: платёж, просрочка, доход по каждому объекту — без сводных таблиц. Первый объект и первый арендатор — бесплатно и навсегда.</p>
-          <a href="/register" data-discover="true" class="brand-gradient mt-4 inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold text-white shadow-sm">Начать бесплатно</a>
+          <p class="mt-2 text-sm leading-relaxed text-white">Калькулятор показывает план. Arendora ведёт факт: платёж, просрочка, доход по каждому объекту — без сводных таблиц. Первый объект и первый арендатор — бесплатно и навсегда.</p>
+          <a href="/register" data-discover="true" class="mt-4 inline-flex items-center justify-center rounded-md bg-background px-5 py-2.5 text-sm font-semibold text-foreground shadow-sm">Начать бесплатно</a>
         </div>
       </div>
     </div>
 
-    <div class="mt-14 grid gap-8 md:grid-cols-2">
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
       <div>
         <h2 class="text-xl font-bold">Как мы считаем</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Валовый доход — аренда за 12 месяцев. Дальше вычитаем простой (месяцы без жильца), годовые расходы и резерв на ремонт, затем налог по выбранному режиму: НПД 4% (арендатор-физлицо) или 6% (юрлицо), УСН «Доходы» 6% или НДФЛ 13%. Чистый доход делим на вложения: стоимость квартиры плюс запуск, при ипотеке — на первоначальный взнос и запуск.</p>
@@ -186,16 +194,49 @@
   function fmt1(n){ return (Math.round(n*10)/10).toLocaleString("ru-RU", {minimumFractionDigits:1, maximumFractionDigits:1}); }
   var RATES = { npd4:0.04, npd6:0.06, usn6:0.06, ndfl13:0.13 };
   var LABEL = { npd4:"НПД 4%", npd6:"НПД 6%", usn6:"УСН 6%", ndfl13:"НДФЛ 13%" };
+  var RED = "#B91C1C";
   function num(id){
     var v = parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."));
     return isFinite(v) && v > 0 ? v : 0;
   }
+
+  // сегмент-переключатель месяцев (как переключатель тарифов на главной)
+  var months = 11;
+  var mBtns = document.querySelectorAll("#calc-months button");
+  function paintMonths(){
+    for (var i = 0; i < mBtns.length; i++) {
+      mBtns[i].className = (parseInt(mBtns[i].getAttribute("data-month"), 10) === months)
+        ? "rounded px-3 py-1.5 text-sm font-medium transition-colors brand-gradient text-white"
+        : "rounded px-3 py-1.5 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground";
+    }
+  }
+  for (var b = 0; b < mBtns.length; b++) {
+    mBtns[b].addEventListener("click", function(){
+      months = parseInt(this.getAttribute("data-month"), 10);
+      paintMonths(); calc();
+    });
+  }
+  paintMonths();
+
+  // подсветка выбранного налогового режима
+  function paintTax(){
+    var rows = document.querySelectorAll(".calc-tax-row");
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i].querySelector("input");
+      rows[i].className = "calc-tax-row flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2" + (r.checked ? " border-primary" : "");
+    }
+  }
+  var radios = document.querySelectorAll('input[name="calc-tax"]');
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].addEventListener("change", function(){ paintTax(); calc(); });
+  }
+  paintTax();
+
   function calc(){
     var price = num("calc-price"), rent = num("calc-rent"), exp = num("calc-exp");
-    var months = parseInt($("calc-months").value, 10) || 12;
     var upfront = num("calc-upfront");
     var mOn = $("calc-mflag").checked;
-    $("calc-mortgage").className = mOn ? "mt-4 grid gap-4" : "mt-4 hidden";
+    $("calc-mortgage").className = mOn ? "mt-4" : "mt-4 hidden";
     var pay = mOn ? num("calc-mpay") : 0;
     var pv = mOn ? num("calc-pv") : 0;
     var regime = document.querySelector('input[name="calc-tax"]:checked').value;
@@ -215,13 +256,14 @@
 
     var cashMonth = netMonth - pay;
     var eqInv = pv + upfront;
-    var eqYield = (eqInv > 0 && mOn) ? (netYear - pay * 12) / eqInv * 100 : NaN;
-    var eqPayback = (mOn && netYear - pay * 12 > 0) ? eqInv / (netYear - pay * 12) : NaN;
+    var eqProfit = netYear - pay * 12;
+    var eqYield = (eqInv > 0 && mOn) ? eqProfit / eqInv * 100 : NaN;
+    var eqPayback = (mOn && eqProfit > 0) ? eqInv / eqProfit : NaN;
 
-    $("out-month").textContent = netYear > 0 ? fmt(netMonth) + " ₽" : "0 ₽";
-    $("out-month").style.color = netYear > 0 ? "" : "#B91C1C";
+    $("out-month").textContent = fmt(netMonth) + " ₽";
+    $("out-month").style.color = netYear > 0 ? "" : RED;
     $("out-year").textContent = fmt(netYear) + " ₽";
-    $("out-year").style.color = netYear > 0 ? "" : "#B91C1C";
+    $("out-year").style.color = netYear > 0 ? "" : RED;
     $("out-yield").textContent = invested > 0 && netYear > 0 ? fmt1(yieldPct) + "%" : "—";
     $("out-payback").textContent = netYear > 0 && invested > 0 ? fmt1(payback) + " лет" : "—";
 
@@ -240,9 +282,9 @@
     $("out-mortgage-block").className = mOn ? "mt-4 rounded-md border p-4" : "mt-4 hidden rounded-md border p-4";
     if (mOn) {
       $("out-cash").textContent = fmt(cashMonth) + " ₽/мес";
-      $("out-cash").style.color = cashMonth > 0 ? "" : "#B91C1C";
-      $("out-eqyield").textContent = eqInv > 0 && (netYear - pay * 12) > 0 ? fmt1(eqYield) + "%" : "—";
-      $("out-eqpayback").textContent = eqInv > 0 && (netYear - pay * 12) > 0 ? fmt1(eqPayback) + " лет" : "—";
+      $("out-cash").style.color = cashMonth > 0 ? "" : RED;
+      $("out-eqyield").textContent = eqInv > 0 && eqProfit > 0 ? fmt1(eqYield) + "%" : "—";
+      $("out-eqpayback").textContent = eqInv > 0 && eqProfit > 0 ? fmt1(eqPayback) + " лет" : "—";
     }
 
     var rows = [
@@ -251,7 +293,7 @@
       ["= Фактический доход за год", fmt(actual), false],
       ["− Расходы за год" + ($("calc-reserve").checked ? " (с резервом на ремонт)" : ""), "−" + fmt(expYear), false],
       ["− Налог (" + LABEL[regime] + ")", "−" + fmt(tax), false],
-      ["= Чистый доход за год (" + fmt1(netYear / 12) + " ₽/мес)", fmt(netYear), true]
+      ["= Чистый доход за год (" + fmt1(netMonth) + " ₽/мес)", fmt(netYear), true]
     ];
     var ul = $("out-breakdown");
     ul.innerHTML = "";
@@ -260,17 +302,14 @@
       li.className = "flex items-center justify-between gap-4" + (rows[i][2] ? " border-t pt-1.5 font-semibold" : "");
       var a = document.createElement("span"); a.textContent = rows[i][0];
       a.className = rows[i][2] ? "" : "text-muted-foreground";
-      var b = document.createElement("span"); b.textContent = rows[i][1] + " ₽";
-      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+      var bb = document.createElement("span"); bb.textContent = rows[i][1] + " ₽";
+      li.appendChild(a); li.appendChild(bb); ul.appendChild(li);
     }
   }
   var ids = ["calc-price","calc-rent","calc-exp","calc-upfront","calc-mpay","calc-pv"];
   for (var i = 0; i < ids.length; i++) { $(ids[i]).addEventListener("input", calc); }
-  $("calc-months").addEventListener("change", calc);
   $("calc-reserve").addEventListener("change", calc);
   $("calc-mflag").addEventListener("change", calc);
-  var radios = document.querySelectorAll('input[name="calc-tax"]');
-  for (var j = 0; j < radios.length; j++) { radios[j].addEventListener("change", calc); }
   calc();
 })();
 </script>
