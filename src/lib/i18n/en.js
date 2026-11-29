@@ -419,6 +419,7 @@ export const en = {
   // S1.7: "Useful materials" block on the landing (list approved by NT-001)
   "land.usefulTitle": "Useful materials",
   "land.useful1": "Arendora or Google Sheets: choosing your rent tracking tool",
+  "land.usefulCalc": "Rental profitability calculator (free tool)",
   "land.useful2": "Rent tracking in Excel and a paper journal",
   "land.useful3": "How to choose property management software",
   "land.useful4": "How to rent out an apartment: owner checklist",

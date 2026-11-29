@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор доходности сдачи квартиры в аренду — Arendora</title>
+  <meta name="description" content="Посчитайте чистую доходность сдачи квартиры: простой, расходы, налоги (НПД, УСН, НДФЛ) и ипотека. Окупаемость и денежный поток — бесплатно и без регистрации.">
+  <link rel="canonical" href="https://arendora.ru/kalkulyator-dohodnosti-arendy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Калькулятор доходности сдачи квартиры в аренду">
+  <meta property="og:description" content="Чистая доходность, окупаемость и денежный поток с учётом простоя, расходов, налогов и ипотеки. Бесплатно и без регистрации.">
+  <meta property="og:url" content="https://arendora.ru/kalkulyator-dohodnosti-arendy">
+  <meta property="og:image" content="https://arendora.ru/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" crossorigin="" href="/assets/index-CO4VS9M-.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"Калькулятор доходности сдачи квартиры в аренду","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ru","url":"https://arendora.ru/kalkulyator-dohodnosti-arendy","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"publisher":{"@type":"Organization","name":"Arendora","url":"https://arendora.ru/"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Какая доходность от сдачи квартиры считается хорошей?","acceptedAnswer":{"@type":"Answer","text":"Для долгосрочной аренды в России ориентир — 4–8% годовых чистыми от стоимости квартиры. Ниже 3% — обычно сценарий с завышенной ценой покупки или большими расходами. Посуточная сдача может показывать выше, но требует заметно больше труда."}},
+      {"@type":"Question","name":"Какой налог платить со сдачи квартиры?","acceptedAnswer":{"@type":"Answer","text":"Чаще всего — налог на профессиональный доход (НПД): 4% при арендаторе-физлице и 6% при арендаторе-юрлице. Также применяют УСН 6% («доходы») или НДФЛ 13%. В калькуляторе режим выбирается переключателем."}},
+      {"@type":"Question","name":"Учитывается ли простой квартиры?","acceptedAnswer":{"@type":"Answer","text":"Да. Поле «Месяцев занята» задаёт, сколько месяцев в году квартира фактически сдаётся. Разница с 12 месяцами — упущенный доход из-за простоя, он вычитается из валового дохода."}},
+      {"@type":"Question","name":"Как считать доходность, если квартира в ипотеке?","acceptedAnswer":{"@type":"Answer","text":"Включите блок «Ипотека» и укажите ежемесячный платёж и первоначальный взнос. Калькулятор покажет денежный поток (чистый доход минус платёж) и доходность на собственный капитал — от первоначального взноса и вложений в ремонт."}}
+    ]}
+  ]}
+  </script>
+</head>
+<body>
+<div id="root"><div class="min-h-screen bg-background">
+  <div class="mx-auto max-w-5xl px-4 py-12 lg:px-8">
+
+    <div class="flex items-center justify-between gap-2">
+      <a href="/" data-discover="true" class="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary">Arendora</a>
+      <a href="/tariffs" data-discover="true" class="text-sm text-muted-foreground hover:text-foreground">Тарифы</a>
+    </div>
+
+    <h1 class="mt-8 text-3xl font-extrabold tracking-tight sm:text-4xl">Калькулятор доходности сдачи квартиры в аренду</h1>
+    <p class="mt-4 leading-relaxed text-muted-foreground">Чистая доходность с учётом простоя, расходов, налога и ипотеки — в двух колонках: слева ваши вводные, справа живой расчёт. Бесплатно и без регистрации.</p>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+
+      <!-- ВВОДНЫЕ -->
+      <div class="rounded-lg border bg-card p-6 shadow-card">
+        <h2 class="text-lg font-bold">Ваши вводные</h2>
+
+        <div class="mt-5 grid gap-4">
+          <div>
+            <label for="calc-price" class="block text-sm font-medium text-foreground/90">Стоимость квартиры, ₽</label>
+            <input id="calc-price" type="number" min="0" step="100000" value="8000000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <p class="mt-1 text-xs text-muted-foreground">Рыночная цена, как если бы продавали сегодня — она и есть ваши вложения.</p>
+          </div>
+
+          <div>
+            <label for="calc-rent" class="block text-sm font-medium text-foreground/90">Аренда в месяц, ₽</label>
+            <input id="calc-rent" type="number" min="0" step="1000" value="40000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          </div>
+
+          <div>
+            <label for="calc-months" class="block text-sm font-medium text-foreground/90">Месяцев занята за год</label>
+            <select id="calc-months" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <option value="12">12 — без простоя</option>
+              <option value="11" selected>11 — месяц простоя (типично)</option>
+              <option value="10">10</option>
+              <option value="9">9</option>
+              <option value="8">8 — частые переезды</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-exp" class="block text-sm font-medium text-foreground/90">Расходы в месяц, ₽</label>
+            <input id="calc-exp" type="number" min="0" step="500" value="3000" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <p class="mt-1 text-xs text-muted-foreground">Интернет, мелкий ремонт, коммуналка сверх тарифа. Если всё платит жилец — ставьте 0.</p>
+          </div>
+
+          <label class="flex items-start gap-2.5">
+            <input id="calc-reserve" type="checkbox" checked class="mt-1 h-4 w-4">
+            <span class="text-sm leading-snug text-foreground/90">Резерв на ремонт и замены — один месяц аренды в год</span>
+          </label>
+
+          <div>
+            <label for="calc-upfront" class="block text-sm font-medium text-foreground/90">Вложения при запуске (ремонт, мебель), ₽</label>
+            <input id="calc-upfront" type="number" min="0" step="50000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          </div>
+
+          <div class="rounded-md border p-4">
+            <label class="flex items-center gap-2.5">
+              <input id="calc-mflag" type="checkbox" class="h-4 w-4">
+              <span class="text-sm font-medium text-foreground/90">Квартира в ипотеке</span>
+            </label>
+            <div id="calc-mortgage" class="mt-4 hidden">
+              <div>
+                <label for="calc-mpay" class="block text-sm font-medium text-foreground/90">Платёж по ипотеке в месяц, ₽</label>
+                <input id="calc-mpay" type="number" min="0" step="1000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              </div>
+              <div>
+                <label for="calc-pv" class="block text-sm font-medium text-foreground/90">Первоначальный взнос, ₽</label>
+                <input id="calc-pv" type="number" min="0" step="100000" value="0" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-sm font-medium text-foreground/90">Налоговый режим</span>
+            <div class="mt-2 grid gap-2">
+              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="npd4" checked class="h-4 w-4"><span class="text-sm">НПД 4% — жилец-физлицо</span></label>
+              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="npd6" class="h-4 w-4"><span class="text-sm">НПД 6% — жилец-юрлицо</span></label>
+              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="usn6" class="h-4 w-4"><span class="text-sm">УСН «Доходы» 6%</span></label>
+              <label class="flex items-center gap-2.5 rounded-md border px-3 py-2"><input type="radio" name="calc-tax" value="ndfl13" class="h-4 w-4"><span class="text-sm">НДФЛ 13%</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- РЕЗУЛЬТАТ -->
+      <div class="grid gap-6 content-start">
+        <div class="rounded-lg border bg-card p-6 shadow-card">
+          <h2 class="text-lg font-bold">Результат</h2>
+          <div class="mt-5 grid grid-cols-2 gap-4">
+            <div class="rounded-md border p-4">
+              <p class="text-xs text-muted-foreground">Чистый доход в месяц</p>
+              <p id="out-month" class="mt-1 text-xl font-extrabold">—</p>
+            </div>
+            <div class="rounded-md border p-4">
+              <p class="text-xs text-muted-foreground">Доходность годовых</p>
+              <p id="out-yield" class="mt-1 text-xl font-extrabold">—</p>
+            </div>
+            <div class="rounded-md border p-4">
+              <p class="text-xs text-muted-foreground">Чистый доход в год</p>
+              <p id="out-year" class="mt-1 text-xl font-extrabold">—</p>
+            </div>
+            <div class="rounded-md border p-4">
+              <p class="text-xs text-muted-foreground">Окупаемость вложений</p>
+              <p id="out-payback" class="mt-1 text-xl font-extrabold">—</p>
+            </div>
+          </div>
+          <p id="out-verdict" class="mt-4 text-sm leading-snug text-muted-foreground"></p>
+
+          <div id="out-mortgage-block" class="mt-4 hidden rounded-md border p-4">
+            <p class="text-sm font-semibold">С учётом ипотеки</p>
+            <p class="mt-2 text-sm text-muted-foreground">Денежный поток после платежа: <span id="out-cash" class="font-semibold text-foreground">—</span></p>
+            <p class="mt-1 text-sm text-muted-foreground">Доходность на собственный капитал (взнос + запуск): <span id="out-eqyield" class="font-semibold text-foreground">—</span></p>
+            <p class="mt-1 text-sm text-muted-foreground">Окупаемость собственных вложений: <span id="out-eqpayback" class="font-semibold text-foreground">—</span></p>
+          </div>
+        </div>
+
+        <div class="rounded-lg border bg-card p-6 shadow-card">
+          <h2 class="text-sm font-bold text-muted-foreground">Как получилось</h2>
+          <ul id="out-breakdown" class="mt-3 grid gap-1.5 text-sm"></ul>
+        </div>
+
+        <div class="rounded-lg border border-primary/40 bg-card p-6 shadow-card">
+          <p class="font-semibold">В Arendora эти цифры считаются по реальным платежам</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Калькулятор показывает план. Arendora ведёт факт: платёж, просрочка, доход по каждому объекту — без сводных таблиц. Первый объект и первый арендатор — бесплатно и навсегда.</p>
+          <a href="/register" data-discover="true" class="brand-gradient mt-4 inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold text-white shadow-sm">Начать бесплатно</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="text-xl font-bold">Как мы считаем</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Валовый доход — аренда за 12 месяцев. Дальше вычитаем простой (месяцы без жильца), годовые расходы и резерв на ремонт, затем налог по выбранному режиму: НПД 4% (арендатор-физлицо) или 6% (юрлицо), УСН «Доходы» 6% или НДФЛ 13%. Чистый доход делим на вложения: стоимость квартиры плюс запуск, при ипотеке — на первоначальный взнос и запуск.</p>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Что не учитывается: рост стоимости самой квартиры, индексация аренды, амортизация мебели сверх резерва. Это упрощённая модель для сравнения сценариев, а не инвестиционная рекомендация.</p>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold">Частые вопросы</h2>
+        <div class="mt-3 grid gap-3">
+          <details class="rounded-md border p-4"><summary class="cursor-pointer text-sm font-semibold">Какая доходность считается хорошей?</summary><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Для долгосрочной аренды ориентир — 4–8% годовых чистыми. Ниже 3% — обычно завышенная цена покупки или большие расходы. Посуточная сдача может давать выше, но требует заметно больше труда.</p></details>
+          <details class="rounded-md border p-4"><summary class="cursor-pointer text-sm font-semibold">Какой налог платить со сдачи?</summary><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Чаще всего НПД: 4% с жильца-физлица, 6% с юрлица. Также применяют УСН 6% или НДФЛ 13%. Выбирайте режим переключателем — цифры пересчитаются сами.</p></details>
+          <details class="rounded-md border p-4"><summary class="cursor-pointer text-sm font-semibold">Считать несколько квартир?</summary><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Считайте каждую отдельно — у них разные ставки и расходы. Когда квартир становится несколько, фактический учёт удобнее вести в Arendora: платежи, просрочки и доход по каждому объекту собираются автоматически.</p></details>
+          <details class="rounded-md border p-4"><summary class="cursor-pointer text-sm font-semibold">Квартира в ипотеке — что смотреть?</summary><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Главное — денежный поток: останется ли плюс после платежа банку. И доходность на собственный капитал: сколько приносят именно ваши вложенные деньги, а не вся стоимость квартиры.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-12 text-center text-sm text-muted-foreground"><a href="/" data-discover="true" class="font-medium text-primary hover:underline">Arendora</a> — учёт платежей, жильцов и дохода по объектам. <a href="/tariffs" data-discover="true" class="font-medium text-primary hover:underline">Тарифы</a></p>
+  </div>
+</div></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function fmt(n){ return Math.round(n).toLocaleString("ru-RU"); }
+  function fmt1(n){ return (Math.round(n*10)/10).toLocaleString("ru-RU", {minimumFractionDigits:1, maximumFractionDigits:1}); }
+  var RATES = { npd4:0.04, npd6:0.06, usn6:0.06, ndfl13:0.13 };
+  var LABEL = { npd4:"НПД 4%", npd6:"НПД 6%", usn6:"УСН 6%", ndfl13:"НДФЛ 13%" };
+  function num(id){
+    var v = parseFloat(String($(id).value).replace(/\s/g,"").replace(",","."));
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function calc(){
+    var price = num("calc-price"), rent = num("calc-rent"), exp = num("calc-exp");
+    var months = parseInt($("calc-months").value, 10) || 12;
+    var upfront = num("calc-upfront");
+    var mOn = $("calc-mflag").checked;
+    $("calc-mortgage").className = mOn ? "mt-4 grid gap-4" : "mt-4 hidden";
+    var pay = mOn ? num("calc-mpay") : 0;
+    var pv = mOn ? num("calc-pv") : 0;
+    var regime = document.querySelector('input[name="calc-tax"]:checked').value;
+    var rate = RATES[regime];
+
+    var gross = rent * 12;
+    var actual = rent * months;
+    var vacancy = rent * (12 - months);
+    var expYear = exp * 12 + ($("calc-reserve").checked ? rent : 0);
+    var tax = Math.max(0, actual) * rate;
+    var netYear = actual - expYear - tax;
+    var netMonth = netYear / 12;
+
+    var invested = price + upfront + pv;
+    var yieldPct = invested > 0 ? netYear / invested * 100 : NaN;
+    var payback = netYear > 0 ? invested / netYear : NaN;
+
+    var cashMonth = netMonth - pay;
+    var eqInv = pv + upfront;
+    var eqYield = (eqInv > 0 && mOn) ? (netYear - pay * 12) / eqInv * 100 : NaN;
+    var eqPayback = (mOn && netYear - pay * 12 > 0) ? eqInv / (netYear - pay * 12) : NaN;
+
+    $("out-month").textContent = netYear > 0 ? fmt(netMonth) + " ₽" : "0 ₽";
+    $("out-month").style.color = netYear > 0 ? "" : "#B91C1C";
+    $("out-year").textContent = fmt(netYear) + " ₽";
+    $("out-year").style.color = netYear > 0 ? "" : "#B91C1C";
+    $("out-yield").textContent = invested > 0 && netYear > 0 ? fmt1(yieldPct) + "%" : "—";
+    $("out-payback").textContent = netYear > 0 && invested > 0 ? fmt1(payback) + " лет" : "—";
+
+    var verdict = "";
+    if (netYear <= 0) {
+      verdict = "Сценарий убыточный: простой, расходы и налог съедают весь доход. Проверьте ставку, загрузку и расходы.";
+    } else if (!isNaN(yieldPct)) {
+      verdict = yieldPct < 3
+        ? "Ниже типичного диапазона для долгосрочной аренды (4–8% годовых чистыми). Смотрите на цену покупки и расходы."
+        : yieldPct <= 8
+          ? "В типичном диапазоне для долгосрочной аренды (4–8% годовых чистыми)."
+          : "Выше типичного диапазона (4–8% годовых чистыми) — сильный сценарий. Проверьте, все ли расходы учтены.";
+    }
+    $("out-verdict").textContent = verdict;
+
+    $("out-mortgage-block").className = mOn ? "mt-4 rounded-md border p-4" : "mt-4 hidden rounded-md border p-4";
+    if (mOn) {
+      $("out-cash").textContent = fmt(cashMonth) + " ₽/мес";
+      $("out-cash").style.color = cashMonth > 0 ? "" : "#B91C1C";
+      $("out-eqyield").textContent = eqInv > 0 && (netYear - pay * 12) > 0 ? fmt1(eqYield) + "%" : "—";
+      $("out-eqpayback").textContent = eqInv > 0 && (netYear - pay * 12) > 0 ? fmt1(eqPayback) + " лет" : "—";
+    }
+
+    var rows = [
+      ["Аренда за 12 месяцев, " + fmt(rent) + " ₽/мес", fmt(gross), false],
+      ["− Простой (" + (12 - months) + " мес.)", "−" + fmt(vacancy), false],
+      ["= Фактический доход за год", fmt(actual), false],
+      ["− Расходы за год" + ($("calc-reserve").checked ? " (с резервом на ремонт)" : ""), "−" + fmt(expYear), false],
+      ["− Налог (" + LABEL[regime] + ")", "−" + fmt(tax), false],
+      ["= Чистый доход за год (" + fmt1(netYear / 12) + " ₽/мес)", fmt(netYear), true]
+    ];
+    var ul = $("out-breakdown");
+    ul.innerHTML = "";
+    for (var i = 0; i < rows.length; i++) {
+      var li = document.createElement("li");
+      li.className = "flex items-center justify-between gap-4" + (rows[i][2] ? " border-t pt-1.5 font-semibold" : "");
+      var a = document.createElement("span"); a.textContent = rows[i][0];
+      a.className = rows[i][2] ? "" : "text-muted-foreground";
+      var b = document.createElement("span"); b.textContent = rows[i][1] + " ₽";
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    }
+  }
+  var ids = ["calc-price","calc-rent","calc-exp","calc-upfront","calc-mpay","calc-pv"];
+  for (var i = 0; i < ids.length; i++) { $(ids[i]).addEventListener("input", calc); }
+  $("calc-months").addEventListener("change", calc);
+  $("calc-reserve").addEventListener("change", calc);
+  $("calc-mflag").addEventListener("change", calc);
+  var radios = document.querySelectorAll('input[name="calc-tax"]');
+  for (var j = 0; j < radios.length; j++) { radios[j].addEventListener("change", calc); }
+  calc();
+})();
+</script>
+</body>
+</html>

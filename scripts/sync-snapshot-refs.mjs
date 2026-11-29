@@ -42,6 +42,7 @@ const CSS_ONLY_PAGES = [
   "features/upravlenie-nedvizhimostyu",
   "features/dlya-arendodatelya",
   "blog/programma-dlya-ucheta-arendy-kvartir",
+  "kalkulyator-dohodnosti-arendy", // бесплатный инструмент (29.11): контент в статике + инлайн-JS
 ];
 const PAGES = ["details", "privacy", "terms", "agreement", "payments", "consent", "cookies", "usepolicy", "login", "register", "blog", ...blogSlugs, ...CSS_ONLY_PAGES];
 

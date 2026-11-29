@@ -32,6 +32,7 @@ const STATIC_PAGES = [
   { loc: "blog", lastmod: TODAY },
   { loc: "register", lastmod: "2026-11-07" },
   { loc: "tariffs", lastmod: "2026-11-07" },
+  { loc: "kalkulyator-dohodnosti-arendy", lastmod: TODAY }, // бесплатный инструмент (29.11)
   { loc: "terms", lastmod: "2026-11-07" },
   { loc: "privacy", lastmod: "2026-11-07" },
   { loc: "agreement", lastmod: "2026-11-07" },

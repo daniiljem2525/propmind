@@ -52,6 +52,7 @@ const FAQ_KEYS = ["land.q1", "land.q2", "land.q3", "land.q4", "land.q5", "land.q
 // (штраф/залог/посуточно/опись/уведомление) — свежие получают внутренние
 // ссылки с главной для ускорения обнаружения.
 const USEFUL_LINKS = [
+  { to: "/kalkulyator-dohodnosti-arendy", key: "land.usefulCalc", plain: true }, // статический инструмент — не SPA-маршрут
   { to: "/blog/arendora-vs-google-tablicy", key: "land.useful1" },
   { to: "/blog/uchet-arendy-v-excel", key: "land.useful2" },
   { to: "/blog/programma-dlya-upravleniya-arendoy", key: "land.useful3" },
@@ -493,16 +494,27 @@ export default function Landing() {
         <div className="mx-auto max-w-3xl px-4 lg:px-8">
           <h2 className="text-center text-3xl font-extrabold tracking-tight">{t("land.usefulTitle")}</h2>
           <div className="mt-8 grid gap-3">
-            {USEFUL_LINKS.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="group flex items-center justify-between gap-4 rounded-lg border bg-card px-5 py-4 shadow-card transition-shadow hover:shadow-card-hover"
-              >
-                <span className="font-medium leading-snug">{t(l.key)}</span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            ))}
+            {USEFUL_LINKS.map((l) =>
+              l.plain ? (
+                <a
+                  key={l.to}
+                  href={l.to}
+                  className="group flex items-center justify-between gap-4 rounded-lg border bg-card px-5 py-4 shadow-card transition-shadow hover:shadow-card-hover"
+                >
+                  <span className="font-medium leading-snug">{t(l.key)}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                </a>
+              ) : (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className="group flex items-center justify-between gap-4 rounded-lg border bg-card px-5 py-4 shadow-card transition-shadow hover:shadow-card-hover"
+                >
+                  <span className="font-medium leading-snug">{t(l.key)}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              )
+            )}
           </div>
         </div>
       </section>
