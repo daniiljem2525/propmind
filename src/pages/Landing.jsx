@@ -400,7 +400,7 @@ export default function Landing() {
                 ))}
               </div>
             </div>
-            {PLANS.map((p) => {
+            {PLANS.filter((p) => p.public !== false).map((p) => {
               const price = yearly ? p.yearly : p.monthly;
               return (
               <div

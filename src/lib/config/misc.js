@@ -29,8 +29,11 @@ export const PLANS = [
   { id: "start", monthly: 990, yearly: 9900, highlight: false },
   { id: "pro", monthly: 2990, yearly: 29900, highlight: true },
   { id: "business", monthly: 7990, yearly: 79900, highlight: false },
-  // Индивидуальный: цена и лимиты согласуются лично, выдаёт администратор
-  { id: "individual", monthly: null, yearly: null, highlight: false },
+  // Индивидуальный: цена и лимиты согласуются лично, выдаёт администратор.
+  // public: false — не показываем в тарифных сетках (решение CEO 29.11:
+  // «пока убрать»). План продолжает работать у существующих клиентов —
+  // PLAN_LIMITS.individual и демо-режим на него завязаны, не трогать.
+  { id: "individual", monthly: null, yearly: null, highlight: false, public: false },
 ];
 
 // Лимиты тарифов (null — лимит не применяется). team — роли команды

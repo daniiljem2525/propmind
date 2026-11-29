@@ -117,7 +117,7 @@ function PricingPlans() {
 
       {/* Основная сетка Free/Start/Pro/Business — всегда одна строка на десктопе (от lg/1024) */}
       <div className="grid gap-4 sm:grid-cols-4">
-        {PLANS.map((p) => {
+        {PLANS.filter((p) => p.public !== false).map((p) => {
           const price = yearly ? p.yearly : p.monthly;
           const isCurrent = current === p.id;
           return (
